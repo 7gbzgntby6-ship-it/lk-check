@@ -1,0 +1,118 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2869
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="de">\
+<head>\
+<meta charset="UTF-8">\
+<title>Leistungskurs-Check</title>\
+\
+<style>\
+body \{\
+    font-family: Arial;\
+    margin: 40px;\
+    background: #f4f4f4;\
+\}\
+select, button \{\
+    padding: 10px;\
+    margin: 10px 0;\
+\}\
+#result \{\
+    margin-top: 20px;\
+    font-weight: bold;\
+\}\
+</style>\
+\
+</head>\
+<body>\
+\
+<h1>Leistungskurs-Kombination pr\'fcfen</h1>\
+\
+<label>LK 1:</label><br>\
+<select id="lk1">\
+<option value="">-- w\'e4hlen --</option>\
+<option>Englisch</option>\
+<option>Franz\'f6sisch</option>\
+<option>Mathe</option>\
+<option>Biologie</option>\
+<option>Chemie</option>\
+<option>Physik</option>\
+</select><br>\
+\
+<label>LK 2:</label><br>\
+<select id="lk2">\
+<option value="">-- w\'e4hlen --</option>\
+<option>Deutsch</option>\
+<option>Englisch</option>\
+<option>Franz\'f6sisch</option>\
+<option>Geschichte</option>\
+<option>Politik</option>\
+<option>Mathe</option>\
+<option>Biologie</option>\
+<option>Chemie</option>\
+<option>Physik</option>\
+<option>Sport</option>\
+</select><br>\
+\
+<button onclick="check()">\'dcberpr\'fcfen</button>\
+\
+<div id="result"></div>\
+\
+<script>\
+const leisten = \{\
+    "Mathe":[1],\
+    "Physik":[2],\
+    "Chemie":[1],\
+    "Biologie":[1,2],\
+    "Deutsch":[2],\
+    "Englisch":[1,2],\
+    "Geschichte":[2],\
+    "Politik":[1],\
+    "Sport":[2],\
+    "Franz\'f6sisch":[1]\
+\};\
+\
+const ungueltig = [\
+    ["Biologie","Chemie"]\
+];\
+\
+function check() \{\
+    const lk1 = document.getElementById("lk1").value;\
+    const lk2 = document.getElementById("lk2").value;\
+    const result = document.getElementById("result");\
+\
+    if (!lk1 || !lk2) \{\
+        result.innerHTML = "\uc0\u9888 \u65039  Bitte beide w\'e4hlen.";\
+        return;\
+    \}\
+\
+    if (lk1 === lk2) \{\
+        result.innerHTML = "\uc0\u10060  Nicht doppelt.";\
+        return;\
+    \}\
+\
+    for (let c of ungueltig) \{\
+        if (c.includes(lk1) && c.includes(lk2)) \{\
+            result.innerHTML = "\uc0\u10060  Nicht erlaubt.";\
+            return;\
+        \}\
+    \}\
+\
+    let ok = false;\
+\
+    for (let l1 of leisten[lk1]) \{\
+        for (let l2 of leisten[lk2]) \{\
+            if (l1 !== l2) ok = true;\
+        \}\
+    \}\
+\
+    result.innerHTML = ok ? "\uc0\u9989  G\'fcltig" : "\u10060  Keine Verteilung m\'f6glich";\
+\}\
+</script>\
+\
+</body>\
+</html>}
